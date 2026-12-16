@@ -138,7 +138,9 @@ function render(){
  else if($('sort').value==='progress')list.sort((a,b)=>b.progress-a.progress);
  else list.sort((a,b)=>b.updatedAt-a.updatedAt);
 
- const focus=projects.filter(p=>p.pinned||p.status==='عم بشتغل عليه').sort((a,b)=>b.updatedAt-a.updatedAt);
+ const filtering=!!(q||sf||cf);
+ const focus=filtering?[]:projects.filter(p=>p.pinned).sort((a,b)=>b.updatedAt-a.updatedAt);
+ if(!filtering)list=list.filter(p=>!p.pinned);
  $('focusSection').hidden=!focus.length;
  $('focusGrid').innerHTML=focus.map(card).join('');
  $('list').innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`:
