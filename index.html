@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مشاريعي">
+<title>مشاريعي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f4f1e8;--card:#fffdf7;--ink:#18302a;--muted:#68766f;--brand:#123c33;--brand2:#1d6a58;--gold:#d9a441;--line:#e3ddcf;--danger:#b42318;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:28px 18px 22px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}header .wrap{padding:0}
+h1{margin:0;font-size:34px;letter-spacing:-.5px}.sub{opacity:.88;margin-top:6px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px}.stat span{font-size:13px;opacity:.9}
+main{padding:18px 0 90px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}label{font-size:13px;color:var(--muted);display:block;margin:0 0 6px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:#e9e2d2;color:var(--ink)}
+button.primary{background:var(--brand);color:#fff}button.gold{background:var(--gold);color:#241a05;font-weight:700}
+button.danger{background:#fdecea;color:var(--danger)}button.small{padding:7px 10px;font-size:13px;border-radius:9px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.section-title{font-size:20px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:0 5px 22px rgba(24,48,42,.05)}
+.card h3{margin:0 0 8px;font-size:20px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.pill{font-size:12px;background:#eef3ef;border:1px solid #dce6df;padding:4px 8px;border-radius:999px}
+.pill.hot{background:#fff1d6;border-color:#f0d49a}.desc{color:var(--muted);line-height:1.7;white-space:pre-wrap}
+.next{background:#f2ead8;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.6}.next b{color:#7a5510}
+.progress{height:9px;background:#e8e2d4;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--gold))}
+.progress-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:7px 0}
+.empty{text-align:center;padding:48px 18px;background:var(--card);border:1px dashed #cfc6b2;border-radius:var(--radius);color:var(--muted);line-height:1.9}
+dialog{border:0;border-radius:20px;padding:0;width:min(680px,calc(100% - 24px));max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,21,.55)}.dialog-body{padding:20px;overflow:auto;max-height:92vh}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}
+.task{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.task input{width:auto;margin-top:4px}.task.done span{text-decoration:line-through;color:var(--muted)}
+.update{border-right:3px solid var(--gold);padding:4px 12px;margin:12px 0}.update time{font-size:12px;color:var(--muted)}
+.update p{margin:4px 0;line-height:1.7;white-space:pre-wrap}.row{display:flex;gap:8px}.row>*{flex:1}.row button{flex:0 0 auto}
+.note{font-size:13px;color:var(--muted);line-height:1.8}.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--brand);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>مشاريعي</h1>
+<div class="sub">كل أفكارك ومشاريعك بمكان واحد — وين وصلت، وشو الخطوة الجاية.</div>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+<div class="actions">
+<button class="gold" id="addBtn">＋ مشروع جديد</button>
+<button id="exportBtn">تصدير نسخة احتياطية</button>
+<button id="importBtn">استيراد نسخة</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+</div>
+
+<div class="toolbar">
+<input id="search" placeholder="ابحث عن مشروع…">
+<select id="statusFilter"><option value="">كل الحالات</option><option>فكرة</option><option>عم بشتغل عليه</option><option>موقّف مؤقتاً</option><option>خلّصته</option></select>
+<select id="categoryFilter"><option value="">كل التصنيفات</option></select>
+<select id="sort"><option value="updated">الأحدث تحديثاً</option><option value="priority">الأولوية</option><option value="deadline">الموعد النهائي</option><option value="progress">نسبة التقدّم</option></select>
+</div>
+
+<section id="focusSection" hidden><h2 class="section-title">ركّز هون</h2><div class="grid" id="focusGrid"></div></section>
+<h2 class="section-title">كل المشاريع</h2>
+<div id="list"></div>
+<p class="note">بياناتك محفوظة على هالجهاز والمتصفح فقط. صدّر نسخة احتياطية من وقت لوقت، خصوصاً قبل تغيير الجوال أو مسح بيانات المتصفح.</p>
+</main>
+
+<dialog id="projectDialog"><div class="dialog-body">
+<h2 id="projectDialogTitle">مشروع جديد</h2>
+<form id="projectForm">
+<input type="hidden" id="pId">
+<div class="form-grid">
+<div class="full"><label>العنوان</label><input id="pTitle" required placeholder="اسم المشروع"></div>
+<div class="full"><label>التفاصيل</label><textarea id="pDetails" placeholder="شو الفكرة؟ وليش مهمة؟"></textarea></div>
+<div><label>الحالة</label><select id="pStatus"><option>فكرة</option><option>عم بشتغل عليه</option><option>موقّف مؤقتاً</option><option>خلّصته</option></select></div>
+<div><label>التصنيف</label><input id="pCategory" placeholder="تعليم، قناة، شخصي…"></div>
+<div><label>الأولوية</label><select id="pPriority"><option>عالية</option><option selected>متوسطة</option><option>منخفضة</option></select></div>
+<div><label>الموعد النهائي</label><input id="pDeadline" type="date"></div>
+<div class="full"><label>الخطوة الجاية</label><input id="pNext" placeholder="أول خطوة صغيرة لما ترجع للمشروع"></div>
+<div class="full"><label>نسبة التقدّم: <span id="progressLabel">0%</span></label><input id="pProgress" type="range" min="0" max="100" step="5" value="0"></div>
+<label class="full"><input id="pPinned" type="checkbox" style="width:auto"> تثبيت في «ركّز هون»</label>
+</div>
+<div class="actions"><button class="primary" type="submit">حفظ</button><button type="button" id="cancelProject">إلغاء</button></div>
+</form>
+</div></dialog>
+
+<dialog id="detailDialog"><div class="dialog-body" id="detailBody"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='mashari3i-v1';
+let projects=load();
+let currentId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:[]}catch{return[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(projects));render()}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function fmtDate(d){if(!d)return'';try{return new Intl.DateTimeFormat('ar',{dateStyle:'medium'}).format(new Date(d))}catch{return d}}
+
+function card(p){
+ const done=p.tasks.filter(t=>t.done).length;
+ return `<article class="card">
+ <h3>${p.pinned?'📌 ':''}${esc(p.title)}</h3>
+ <div class="meta"><span class="pill">${esc(p.status)}</span>${p.category?`<span class="pill">${esc(p.category)}</span>`:''}<span class="pill ${p.priority==='عالية'?'hot':''}">أولوية ${esc(p.priority)}</span>${p.deadline?`<span class="pill">⏰ ${esc(fmtDate(p.deadline))}</span>`:''}</div>
+ ${p.details?`<div class="desc">${esc(p.details)}</div>`:''}
+ ${p.next?`<div class="next"><b>الخطوة الجاية:</b> ${esc(p.next)}</div>`:''}
+ <div class="progress-row"><span>التقدّم</span><span>${p.progress}% · مهام ${done}/${p.tasks.length}</span></div>
+ <div class="progress"><i style="width:${p.progress}%"></i></div>
+ <div class="actions"><button class="small primary" onclick="openDetail('${p.id}')">فتح المشروع</button><button class="small" onclick="editProject('${p.id}')">تعديل</button><button class="small danger" onclick="deleteProject('${p.id}')">حذف</button></div>
+ </article>`;
+}
+
+function render(){
+ const statuses=['فكرة','عم بشتغل عليه','موقّف مؤقتاً','خلّصته'];
+ $('stats').innerHTML=statuses.map(s=>`<div class="stat"><b>${projects.filter(p=>p.status===s).length}</b><span>${s}</span></div>`).join('');
+ const cats=[...new Set(projects.map(p=>p.category).filter(Boolean))].sort();
+ const selected=$('categoryFilter').value;
+ $('categoryFilter').innerHTML='<option value="">كل التصنيفات</option>'+cats.map(c=>`<option ${c===selected?'selected':''}>${esc(c)}</option>`).join('');
+
+ const q=$('search').value.trim().toLowerCase(), sf=$('statusFilter').value, cf=$('categoryFilter').value;
+ let list=projects.filter(p=>(!q||(p.title+' '+p.details+' '+p.next+' '+p.category).toLowerCase().includes(q))&&(!sf||p.status===sf)&&(!cf||p.category===cf));
+ const rank={'عالية':0,'متوسطة':1,'منخفضة':2};
+ if($('sort').value==='priority')list.sort((a,b)=>rank[a.priority]-rank[b.priority]||b.updatedAt-a.updatedAt);
+ else if($('sort').value==='deadline')list.sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ else if($('sort').value==='progress')list.sort((a,b)=>b.progress-a.progress);
+ else list.sort((a,b)=>b.updatedAt-a.updatedAt);
+
+ const focus=projects.filter(p=>p.pinned||p.status==='عم بشتغل عليه').sort((a,b)=>b.updatedAt-a.updatedAt);
+ $('focusSection').hidden=!focus.length;
+ $('focusGrid').innerHTML=focus.map(card).join('');
+ $('list').innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`:
+ `<div class="empty"><b>ما في مشاريع هون لسا.</b><br>اضغط «مشروع جديد» واكتب أول فكرة براسك، حتى لو سطر واحد.</div>`;
+}
+
+function openProjectForm(p=null){
+ $('projectDialogTitle').textContent=p?'تعديل المشروع':'مشروع جديد';
+ $('pId').value=p?.id||'';$('pTitle').value=p?.title||'';$('pDetails').value=p?.details||'';
+ $('pStatus').value=p?.status||'فكرة';$('pCategory').value=p?.category||'';$('pPriority').value=p?.priority||'متوسطة';
+ $('pDeadline').value=p?.deadline||'';$('pNext').value=p?.next||'';$('pProgress').value=p?.progress||0;
+ $('progressLabel').textContent=($('pProgress').value)+'%';$('pPinned').checked=!!p?.pinned;
+ $('projectDialog').showModal();setTimeout(()=>$('pTitle').focus(),50);
+}
+window.editProject=id=>openProjectForm(projects.find(p=>p.id===id));
+window.deleteProject=id=>{const p=projects.find(x=>x.id===id);if(confirm(`حذف «${p.title}» نهائياً؟`)){projects=projects.filter(x=>x.id!==id);save();toast('انحذف المشروع')}};
+
+$('projectForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=$('pId').value, old=projects.find(p=>p.id===id);
+ const data={id:id||uid(),title:$('pTitle').value.trim(),details:$('pDetails').value.trim(),status:$('pStatus').value,
+ category:$('pCategory').value.trim(),priority:$('pPriority').value,deadline:$('pDeadline').value,next:$('pNext').value.trim(),
+ progress:Number($('pProgress').value),pinned:$('pPinned').checked,tasks:old?.tasks||[],updates:old?.updates||[],
+ createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+ if(old)projects=projects.map(p=>p.id===id?data:p);else projects.unshift(data);
+ $('projectDialog').close();save();toast('انحفظ المشروع');
+});
+$('pProgress').addEventListener('input',e=>$('progressLabel').textContent=e.target.value+'%');
+$('addBtn').onclick=()=>openProjectForm();
+$('cancelProject').onclick=()=>$('projectDialog').close();
+['search','statusFilter','categoryFilter','sort'].forEach(id=>$(id).addEventListener('input',render));
+
+window.openDetail=id=>{
+ currentId=id;const p=projects.find(x=>x.id===id);if(!p)return;
+ $('detailBody').innerHTML=`
+ <div class="row"><h2 style="margin:0">${esc(p.title)}</h2><button onclick="document.getElementById('detailDialog').close()">إغلاق</button></div>
+ <div class="meta"><span class="pill">${esc(p.status)}</span>${p.category?`<span class="pill">${esc(p.category)}</span>`:''}<span class="pill">أولوية ${esc(p.priority)}</span>${p.deadline?`<span class="pill">⏰ ${esc(fmtDate(p.deadline))}</span>`:''}</div>
+ ${p.details?`<p class="desc">${esc(p.details)}</p>`:''}
+ ${p.next?`<div class="next"><b>الخطوة الجاية:</b> ${esc(p.next)}</div>`:''}
+ <div class="progress-row"><span>التقدّم</span><span>${p.progress}%</span></div><div class="progress"><i style="width:${p.progress}%"></i></div>
+
+ <h3>المهام</h3>
+ <div>${p.tasks.length?p.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><span style="flex:1">${esc(t.title)}</span><button class="small danger" onclick="deleteTask('${t.id}')">حذف</button></div>`).join(''):'<p class="note">ما في مهام بعد.</p>'}</div>
+ <form class="row" onsubmit="addTask(event)"><input id="newTask" placeholder="مهمة صغيرة جديدة…" required><button class="primary">إضافة</button></form>
+
+ <h3>سجلّ التقدّم</h3>
+ <form onsubmit="addUpdate(event)"><textarea id="newUpdate" placeholder="وين وصلت؟ شو قررت؟ وشو لازم تتذكّر لما ترجع؟" required></textarea>
+ <div class="actions"><button class="primary">تسجيل التقدّم</button></div></form>
+ <div>${p.updates.length?p.updates.map(u=>`<div class="update"><time>${esc(fmtDate(u.at))}</time><p>${esc(u.text)}</p></div>`).join(''):'<p class="note">ما في تحديثات بعد.</p>'}</div>`;
+ $('detailDialog').showModal();
+};
+function touch(p){p.updatedAt=Date.now();save()}
+window.addTask=e=>{e.preventDefault();const p=projects.find(x=>x.id===currentId);p.tasks.push({id:uid(),title:$('newTask').value.trim(),done:false});touch(p);openDetail(currentId)};
+window.toggleTask=(id,done)=>{const p=projects.find(x=>x.id===currentId);const t=p.tasks.find(x=>x.id===id);t.done=done;touch(p);openDetail(currentId)};
+window.deleteTask=id=>{const p=projects.find(x=>x.id===currentId);p.tasks=p.tasks.filter(x=>x.id!==id);touch(p);openDetail(currentId)};
+window.addUpdate=e=>{e.preventDefault();const p=projects.find(x=>x.id===currentId);p.updates.unshift({id:uid(),text:$('newUpdate').value.trim(),at:Date.now()});touch(p);openDetail(currentId);toast('انسجّل التقدّم')};
+
+$('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'مشاريعي',version:1,exportedAt:new Date().toISOString(),projects},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mashari3i-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());const imported=Array.isArray(data)?data:data.projects;
+ if(!Array.isArray(imported))throw new Error('bad file');
+ if(!confirm('استيراد النسخة رح يستبدل المشاريع الحالية على هالجهاز. أكمل؟'))return;
+ projects=imported;save();toast('تم الاستيراد');
+ }catch{alert('الملف مو صالح كنسخة احتياطية من «مشاريعي».')}
+ e.target.value='';
+});
+
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
