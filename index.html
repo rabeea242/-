@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#f4f1e8;--card:#fffdf7;--ink:#18302a;--muted:#68766f;--brand:#123c33;--brand2:#1d6a58;--gold:#d9a441;--line:#e3ddcf;--danger:#b42318;--radius:18px}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:28px 18px 22px}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:calc(28px + env(safe-area-inset-top)) 18px 22px}
 .wrap{max-width:1080px;margin:auto;padding:0 16px}header .wrap{padding:0}
 h1{margin:0;font-size:34px;letter-spacing:-.5px}.sub{opacity:.88;margin-top:6px;line-height:1.7}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
